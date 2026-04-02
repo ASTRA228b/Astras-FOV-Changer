@@ -12,19 +12,35 @@ public class MainManager : MonoBehaviour
     private void Start()
     {
         mainCam = Camera.main;
-        pcCam = FindFirstObjectByType<CinemachineCamera>();
+        pcCam = FindAnyObjectByType<CinemachineCamera>();
     }
 
     private void SetFOV()
     {
         if (mainCam != null && FOVSettings.MainFOVEnabled)
         {
-            mainCam.fieldOfView = FOVSettings.MainFOV;
+            mainCam.transform.localPosition = new Vector3(0, 0, FOVSettings.MainFOV * -0.01f);
         }
 
         if (pcCam != null && FOVSettings.PCFOVEnabled)
         {
-            pcCam.Lens.FieldOfView = FOVSettings.PCFOV;
+            var lens = pcCam.Lens;
+            lens.FieldOfView = FOVSettings.PCFOV;
+            pcCam.Lens = lens;
+        }
+    }
+
+    private void HandelThirdPerons()
+    {
+        if (pcCam == null) return;
+
+        if (FOVSettings.ThirdPersonEnabeld)
+        {
+            pcCam.gameObject.SetActive(true);
+        }
+        else
+        {
+            pcCam.gameObject.SetActive(false);
         }
     }
 
