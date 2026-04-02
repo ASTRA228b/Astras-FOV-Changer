@@ -7,45 +7,40 @@ namespace Astras_FOV_Changer.Core.Managers;
 public class MainManager : MonoBehaviour
 {
     private Camera? mainCam;
+    private Camera? pcOutputCam;
     private CinemachineCamera? pcCam;
 
     private void Start()
     {
         mainCam = Camera.main;
+
         pcCam = FindAnyObjectByType<CinemachineCamera>();
+
+        pcOutputCam = FindAnyObjectByType<CinemachineBrain>()?.GetComponent<Camera>();
     }
 
     private void SetFOV()
     {
         if (mainCam != null && FOVSettings.MainFOVEnabled)
         {
-            mainCam.transform.localPosition = new Vector3(0, 0, FOVSettings.MainFOV * -0.01f);
+            mainCam.fieldOfView = FOVSettings.MainFOV;
         }
-
-        if (pcCam != null && FOVSettings.PCFOVEnabled)
+        if (pcOutputCam != null && FOVSettings.PCFOVEnabled)
         {
-            var lens = pcCam.Lens;
-            lens.FieldOfView = FOVSettings.PCFOV;
-            pcCam.Lens = lens;
+            pcOutputCam.fieldOfView = FOVSettings.PCFOV;
         }
     }
 
-    private void HandelThirdPerons()
+    private void HandleThirdPerson()
     {
-        if (pcCam == null) return;
+        if (pcOutputCam == null) return;
 
-        if (FOVSettings.ThirdPersonEnabeld)
-        {
-            pcCam.gameObject.SetActive(true);
-        }
-        else
-        {
-            pcCam.gameObject.SetActive(false);
-        }
+        pcOutputCam.gameObject.SetActive(FOVSettings.ThirdPersonEnabeld);
     }
 
     private void LateUpdate()
     {
+        HandleThirdPerson();
         SetFOV();
     }
 }
