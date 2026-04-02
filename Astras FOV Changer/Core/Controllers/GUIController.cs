@@ -52,6 +52,6 @@ public class GUIController : MonoBehaviour
         FOVSettings.PCFOV = GUILayout.HorizontalSlider(FOVSettings.PCFOV, 10f, 15f, GlobalStyles.SliderStyle, GlobalStyles.SliderThumbStyle);
         GUILayout.Label($"PC FOV (NW): {FOVSettings.PCFOV:F3}");
         GUILayout.Label("Enabale/Disable PC Camera");
-        FOVSettings.ThirdPersonEnabeld = GUILayout.Toggle(FOVSettings.ThirdPersonEnabeld, "Disabel/Enable");
+        FOVSettings.ThirdPersonEnabeld = GUILayout.Toggle(FOVSettings.ThirdPersonEnabeld, "Disable/Enable");
     }
 }
