@@ -41,17 +41,31 @@ public class GUIController : MonoBehaviour
 
     private void Settings()
     {
-        GUILayout.Label("Enable FOVS");
+        GUILayout.Label("Enable FOVs");
+
         GUILayout.BeginHorizontal();
         FOVSettings.MainFOVEnabled = GUILayout.Toggle(FOVSettings.MainFOVEnabled, "Enable Main FOV");
-        FOVSettings.PCFOVEnabled = GUILayout.Toggle(FOVSettings.PCFOVEnabled, "Enable PC FOV (NW)");
+        FOVSettings.PCFOVEnabled = GUILayout.Toggle(FOVSettings.PCFOVEnabled, "Enable PC FOV (New)");
         GUILayout.EndHorizontal();
-        GUILayout.Label("Set FOVS");
-        FOVSettings.MainFOV = GUILayout.HorizontalSlider(FOVSettings.MainFOV, 10f, 250f, GlobalStyles.SliderStyle, GlobalStyles.SliderThumbStyle);
-        GUILayout.Label($"Main FOV: {FOVSettings.MainFOV:F3}");
-        FOVSettings.PCFOV = GUILayout.HorizontalSlider(FOVSettings.PCFOV, 10f, 15f, GlobalStyles.SliderStyle, GlobalStyles.SliderThumbStyle);
-        GUILayout.Label($"PC FOV (NW): {FOVSettings.PCFOV:F3}");
-        GUILayout.Label("Enabale/Disable PC Camera");
-        FOVSettings.ThirdPersonEnabeld = GUILayout.Toggle(FOVSettings.ThirdPersonEnabeld, "Disable/Enable");
+
+        GUILayout.Label("Set FOVs");
+
+        FOVSettings.MainFOV = GUILayout.HorizontalSlider(
+            FOVSettings.MainFOV, 10f, 250f,
+            GlobalStyles.SliderStyle, GlobalStyles.SliderThumbStyle
+        );
+        GUILayout.Label($"Main FOV: {FOVSettings.MainFOV:F1}");
+
+        FOVSettings.PCFOV = GUILayout.HorizontalSlider(
+            FOVSettings.PCFOV, 10f, 150f,
+            GlobalStyles.SliderStyle, GlobalStyles.SliderThumbStyle
+        );
+        GUILayout.Label($"PC FOV (New): {FOVSettings.PCFOV:F1}");
+
+        GUILayout.Label("Enable / Disable PC Camera");
+        FOVSettings.ThirdPersonEnabeld = GUILayout.Toggle(
+            FOVSettings.ThirdPersonEnabeld,
+            "Third Person Camera Enabled"
+        );
     }
 }

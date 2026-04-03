@@ -14,9 +14,13 @@ public class MainManager : MonoBehaviour
     {
         mainCam = Camera.main;
 
-        pcCam = FindAnyObjectByType<CinemachineCamera>();
+        GameObject shoulderCamObj = GameObject.Find("Shoulder Camera");
 
-        pcOutputCam = FindAnyObjectByType<CinemachineBrain>()?.GetComponent<Camera>();
+        if (shoulderCamObj != null)
+        {
+            pcOutputCam = shoulderCamObj.GetComponent<Camera>();
+            pcCam = shoulderCamObj.GetComponentInChildren<CinemachineCamera>();
+        }
     }
 
     private void SetFOV()
@@ -35,7 +39,7 @@ public class MainManager : MonoBehaviour
     {
         if (pcOutputCam == null) return;
 
-        pcOutputCam.gameObject.SetActive(FOVSettings.ThirdPersonEnabeld);
+        pcOutputCam.enabled = FOVSettings.ThirdPersonEnabeld;
     }
 
     private void LateUpdate()
